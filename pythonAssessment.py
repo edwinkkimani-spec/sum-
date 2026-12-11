@@ -151,42 +151,44 @@ The Apple Pie Master from ACME Inc. represents a significant advancement in the 
 
 # DISPLAY THE NEWS ARTICLE ANALYSIS
 
-print("\n========== NEWS ARTICLE ANALYSIS ==========")
+if __name__ == "__main__":
 
-# While loop: make sure the user enters a search word
-search_word = ""
+    print("\n========== NEWS ARTICLE ANALYSIS ==========")
 
-while not search_word.strip():
-    search_word = input("\nEnter a word to search for: ")
+    # While loop: make sure the user enters a search word
+    search_word = ""
 
-# Display the analysis results
-print("\n========== ANALYSIS RESULTS ==========")
+    while not search_word.strip():
+        search_word = input("\nEnter a word to search for: ")
 
-print(
-    "Occurrences of",
-    search_word,
-    ":",
-    count_specific_word(article, search_word)
-)
+    # Display the analysis results
+    print("\n========== ANALYSIS RESULTS ==========")
 
-print(
-    "Most common word:",
-    identify_most_common_word(article)
-)
+    print(
+        "Occurrences of",
+        search_word,
+        ":",
+        count_specific_word(article, search_word)
+    )
 
-print(
-    "Average word length:",
-    round(calculate_average_word_length(article), 2)
-)
+    print(
+        "Most common word:",
+        identify_most_common_word(article)
+    )
 
-print(
-    "Number of paragraphs:",
-    count_paragraphs(article)
-)
+    print(
+        "Average word length:",
+        round(calculate_average_word_length(article), 2)
+    )
 
-print(
-    "Number of sentences:",
-    count_sentences(article)
-)
+    print(
+        "Number of paragraphs:",
+        count_paragraphs(article)
+    )
 
-print("\n========== ANALYSIS COMPLETE ==========")
+    print(
+        "Number of sentences:",
+        count_sentences(article)
+    )
+
+    print("\n========== ANALYSIS COMPLETE ==========")
