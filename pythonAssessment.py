@@ -81,7 +81,11 @@ def calculate_average_word_length(text):
 
 
 def count_paragraphs(text):
+   
     """Count paragraphs, excluding Markdown headings."""
+
+    if not text.strip():
+        return 1
 
     paragraphs = re.split(r"\n\s*\n", text.strip())
 
