@@ -2,6 +2,19 @@
 import re
 
 
+def count_paragraphs(text):
+    if not text.strip():
+        return 1
+
+    paragraphs = re.split(r"\n\s*\n", text.strip())
+
+    count = 0
+
+    for paragraph in paragraphs:
+        if paragraph.strip():
+            count += 1
+
+    return count
 
 # 1. COUNT OCCURRENCES OF A SPECIFIC WORD
 
@@ -90,18 +103,13 @@ def count_paragraphs(text):
 
 
 def count_sentences(text):
-    """Count sentences ending in a period, question mark or exclamation mark."""
+ 
+    if not text.strip():
+        return 1
 
-    # Protect common abbreviations from being counted as sentence endings
-    text = re.sub(r"\b(Inc|Dr)\.", r"\1<ABBR>", text)
-
-    sentences = re.findall(
-        r"[.!?]+[\"'”’)]*(?=\s|$)",
-        text.strip()
-    )
+    sentences = re.findall(r"[.!?]+", text)
 
     return len(sentences)
-
 
 
 # NEWS ARTICLE
